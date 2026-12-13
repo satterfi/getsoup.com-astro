@@ -1,0 +1,28 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { SITE_TITLE } from '../consts';
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead
+			title={`Contact - ${SITE_TITLE}`}
+			description="Contact Get Soup or share a local community kitchen, food pantry, or service location."
+		/>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<h1>Contact</h1>
+			<p>Hello, and thank you for stopping by!</p>
+			<p>
+				You can contact me at <a href="mailto:webinfo@getsoup.com">webinfo@getsoup.com</a> to share a
+				local community kitchen, food pantry, shower facility, or assistance resource.
+			</p>
+		</main>
+		<Footer />
+	</body>
+</html>
