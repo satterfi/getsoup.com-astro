@@ -1,14 +1,151 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { SITE_DESCRIPTION, SITE_TAGLINE, SITE_TITLE } from '../consts';
 ---
-<BaseLayout title="Get Soup">
-  <section class="hero">
-    <h1>Welcome to Get Soup</h1>
-    <p>Your tagline or intro copy matching the live site.</p>
-  </section>
-  <!-- Add your post list, grid, or feature cards here -->
-</BaseLayout>
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title={`${SITE_TITLE} ${SITE_TAGLINE}`} description={SITE_DESCRIPTION} />
+	</head>
+	<body>
+		<Header />
+		<main>
+			<section class="hero">
+				<h1>{SITE_TITLE} <span class="tagline">{SITE_TAGLINE}</span></h1>
+				<p class="lead">
+					Are you hungry tonight? Are you traveling on a strict budget and would like to find a
+					community kitchen? Are you standing in front of a fellow who is asking you for a bite to
+					eat? Did you recently locate an out-of-the-way soup kitchen or lower-cost kitchen in your
+					area, and you’d like to share the location?
+				</p>
+				<p class="highlight">
+					If so, <strong>GetSoup</strong> is for you… and for your neighbor!
+				</p>
+			</section>
+
+			<section class="about-mission">
+				<p>
+					GetSoup is a crowd-sourced implementation of the neighborly <em>“Hey man, I have a place
+					for you to eat”</em> chat. But it is more. GetSoup is also used for any community
+					services that are available:
+				</p>
+
+				<ul class="service-list">
+					<li>
+						<strong>Laundry &amp; Clean Clothes:</strong> Need to clean your clothes, but don’t have
+						much money? GetSoup helps you locate public services specifically to help those in need.
+					</li>
+					<li>
+						<strong>Dry Clothing &amp; Essentials:</strong> Need to get more clothes because your
+						socks and shoes are wet? GetSoup helps you locate sharing centers that can provide you
+						with assistance.
+					</li>
+					<li>
+						<strong>Food Pantries:</strong> Need to find a food pantry? GetSoup can help locate
+						that pantry!
+					</li>
+					<li>
+						<strong>Shower Facilities:</strong> Need to shower? GetSoup can help locate shower
+						facilities.
+					</li>
+					<li>
+						<strong>Coffee &amp; Companionship:</strong> Need a hot cup of coffee and just some
+						companionship? GetSoup can find local areas where you will be welcome.
+					</li>
+					<li>
+						<strong>Community Meal Sites:</strong> Need to eat? Yes, GetSoup can even help you find
+						a meal site — a “soup kitchen” or a community kitchen.
+					</li>
+				</ul>
+			</section>
+
+			<section class="cta-box">
+				<h2>Share a Location or Read Updates</h2>
+				<p>
+					Know of a local meal site, pantry, shower, or sharing center that should be listed, or
+					want to read articles on local assistance?
+				</p>
+				<div class="cta-links">
+					<a class="button" href="/contact">Share a Resource</a>
+					<a class="button secondary" href="/blog">Read the Blog</a>
+				</div>
+			</section>
+		</main>
+		<Footer />
+	</body>
+</html>
 
 <style>
-  /* Paste your extracted getsoup.com colors, fonts, and spacing here */
+	.hero {
+		margin-bottom: 2rem;
+	}
+	.tagline {
+		display: block;
+		font-size: 0.55em;
+		font-weight: 400;
+		color: rgb(var(--gray));
+		margin-top: 0.25rem;
+	}
+	.lead {
+		font-size: 1.1em;
+		color: rgb(var(--gray-dark));
+	}
+	.highlight {
+		font-size: 1.2em;
+		padding: 0.75rem 1rem;
+		background: #fffbeb;
+		border-left: 4px solid var(--accent);
+		border-radius: 4px;
+	}
+	.service-list {
+		list-style: none;
+		padding: 0;
+		margin: 1.5rem 0;
+		display: grid;
+		gap: 1rem;
+	}
+	.service-list li {
+		background: #ffffff;
+		padding: 1rem 1.25rem;
+		border: 1px solid rgb(var(--gray-light));
+		border-radius: 8px;
+	}
+	.cta-box {
+		margin-top: 2.5rem;
+		padding: 1.5rem;
+		background: #ffffff;
+		border: 1px solid rgb(var(--gray-light));
+		border-radius: 8px;
+	}
+	.cta-links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem;
+		margin-top: 1rem;
+	}
+	.button {
+		display: inline-block;
+		padding: 0.6rem 1.2rem;
+		background: var(--accent);
+		color: #ffffff;
+		text-decoration: none;
+		font-weight: 700;
+		border-radius: 6px;
+	}
+	.button:hover {
+		background: var(--accent-dark);
+		color: #ffffff;
+	}
+	.button.secondary {
+		background: transparent;
+		color: var(--accent);
+		border: 2px solid var(--accent);
+	}
+	.button.secondary:hover {
+		background: #fffbeb;
+		color: var(--accent-dark);
+	}
 </style>
